@@ -63,11 +63,11 @@
           '<time datetime="' + esc(p.fecha) + '">' + esc(fmtFecha(p.fecha)) + '</time>' +
           (p.fuentes ? '<span class="dot" aria-hidden="true"></span><span>' + esc(String(p.fuentes)) + ' fuentes</span>' : '') +
         '</div>' +
-        '<h2><a href="post.html?slug=' + encodeURIComponent(p.slug) + '">' + esc(p.titulo) + '</a></h2>' +
+        '<h2><a href="post/' + encodeURIComponent(p.slug) + '/">' + esc(p.titulo) + '</a></h2>' +
         '<p class="excerpt">' + esc(p.resumen) + '</p>' +
         '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">' +
           '<div class="tags">' + tags + '</div>' +
-          '<a class="read-more" href="post.html?slug=' + encodeURIComponent(p.slug) + '">Leer →</a>' +
+          '<a class="read-more" href="post/' + encodeURIComponent(p.slug) + '/">Leer →</a>' +
         '</div>' +
       '</article>';
     }).join('');
@@ -80,7 +80,7 @@
     var ult = posts.slice().sort(function (a, b) { return String(b.fecha || '').localeCompare(String(a.fecha || '')); }).slice(0, 5);
     if (!ult.length) { ul.innerHTML = '<li><span>Todavía no hay publicaciones.</span></li>'; return; }
     ul.innerHTML = ult.map(function (p) {
-      return '<li><span class="mini-fecha">' + esc(fmtFecha(p.fecha)) + '</span><a href="post.html?slug=' + encodeURIComponent(p.slug) + '">' + esc(p.titulo) + '</a></li>';
+      return '<li><span class="mini-fecha">' + esc(fmtFecha(p.fecha)) + '</span><a href="post/' + encodeURIComponent(p.slug) + '/">' + esc(p.titulo) + '</a></li>';
     }).join('');
 
     var st = $('#stat-total'); if (st) st.textContent = String(posts.length);

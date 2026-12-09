@@ -43,6 +43,9 @@ jobs:
           EVENT_SCHEDULE: ${{ github.event.schedule }}
         run: node scripts/generate-post.mjs
 
+      - name: Generar páginas estáticas
+        run: node scripts/generate-static-posts.mjs
+
       - name: Validar datos
         run: |
           node scripts/check-posts.mjs
@@ -50,12 +53,12 @@ jobs:
 
       - name: Commit y push si hay cambios
         run: |
-          if git diff --quiet -- data/posts.json; then
-            echo "No hay cambios en data/posts.json"
+          if git diff --quiet -- data/posts.json post; then
+            echo "No hay cambios en publicaciones o páginas"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/posts.json
+          git add data/posts.json post
           git commit -m "chore: borrador automático de publicación"
           git push

@@ -50,7 +50,8 @@
     var cont = $('#share-row');
     if (!seccion || !cont) return;
 
-    var url = location.origin + location.pathname + '?slug=' + encodeURIComponent(p.slug);
+    var base = new URL('../../', location.href);
+    var url = new URL('post/' + encodeURIComponent(p.slug) + '/', base).toString();
     var titulo = p.titulo || '';
     var texto = titulo + ' — ' + url;
     var enc = encodeURIComponent;
@@ -101,6 +102,20 @@
     document.title = p.titulo + ' — Qué ha hecho el gobierno';
     var desc = document.querySelector('meta[name="description"]');
     if (desc) desc.setAttribute('content', p.resumen || p.titulo);
+    var base = new URL('../../', location.href);
+    var url = new URL('post/' + encodeURIComponent(p.slug) + '/', base).toString();
+    var metas = {
+      'og:title': p.titulo,
+      'og:description': p.resumen || p.titulo,
+      'og:url': url,
+      'twitter:title': p.titulo,
+      'twitter:description': p.resumen || p.titulo
+    };
+    Object.keys(metas).forEach(function (key) {
+      var attr = key.indexOf('og:') === 0 ? 'property' : 'name';
+      var m = document.querySelector('meta[' + attr + '="' + key + '"]');
+      if (m) m.setAttribute('content', metas[key]);
+    });
 
     $('#post-loading').hidden = true;
     $('#post-error').hidden = true;
@@ -147,8 +162,12 @@
   function init() {
     var params = new URLSearchParams(location.search);
     var slug = params.get('slug');
+    var partes = location.pathname.split('/').filter(Boolean);
+    var posPost = partes.lastIndexOf('post');
+    if (!slug && posPost >= 0 && partes[posPost + 1]) slug = decodeURIComponent(partes[posPost + 1]);
     if (!slug) { mostrarError('No se ha indicado ninguna publicación.'); return; }
-    fetch('data/posts.json?t=' + Date.now(), { cache: 'no-store' })
+    var dataUrl = posPost >= 0 ? '../../data/posts.json?t=' : 'data/posts.json?t=';
+    fetch(dataUrl + Date.now(), { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (data) {
         var posts = Array.isArray(data) ? data : (data.posts || []);
