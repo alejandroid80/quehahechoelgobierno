@@ -194,6 +194,16 @@ html[data-theme="dark"] .tag.recorte { color: #f08a97; background: #2a1b1e; bord
 .article-sources li { margin-bottom: 6px; }
 .article-sources a { color: var(--accent); }
 
+/* -------------------------------------------------------------- Compartir */
+.article-share { margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--line); }
+.article-share h2 { font-family: var(--sans); font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); margin-bottom: 14px; }
+.share-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.share-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 9px 14px; border: 1px solid var(--line); border-radius: 3px; background: transparent; color: var(--ink-2); font-family: var(--sans); font-size: .8rem; font-weight: 600; line-height: 1; text-decoration: none; cursor: pointer; transition: color .15s, border-color .15s, background .15s; }
+.share-btn:hover { color: var(--ink); border-color: var(--line-2); background: var(--bg-soft); }
+.share-btn.copiado { color: var(--accent); border-color: var(--accent); }
+.share-native { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.share-native:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); opacity: .9; }
+
 /* ----------------------------------------------------------------- Footer */
 footer { border-top: 1px solid var(--line); padding: 40px 0 50px; color: var(--ink-3); font-size: .8rem; }
 .fcols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }

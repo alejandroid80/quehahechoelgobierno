@@ -13,6 +13,90 @@
   function tipoLabel(t) { return t === 'mensual' ? 'Resumen mensual' : 'Crónica semanal'; }
   function tipoClase(t) { return t === 'mensual' ? 'mensual' : 'semanal'; }
 
+  function copiarConSeleccion(texto) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = texto;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  function copiarAlPortapapeles(texto) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return new Promise(function (resolve) {
+        var hecho = false;
+        var terminar = function (ok) { if (hecho) return; hecho = true; resolve(ok); };
+        var t = setTimeout(function () { terminar(copiarConSeleccion(texto)); }, 1200);
+        navigator.clipboard.writeText(texto).then(function () {
+          clearTimeout(t); terminar(true);
+        }, function () {
+          clearTimeout(t); terminar(copiarConSeleccion(texto));
+        });
+      });
+    }
+    return Promise.resolve(copiarConSeleccion(texto));
+  }
+
+  function renderShare(p) {
+    var seccion = $('#post-share');
+    var cont = $('#share-row');
+    if (!seccion || !cont) return;
+
+    var url = location.origin + location.pathname + '?slug=' + encodeURIComponent(p.slug);
+    var titulo = p.titulo || '';
+    var texto = titulo + ' — ' + url;
+    var enc = encodeURIComponent;
+
+    var redes = [
+      { nombre: 'WhatsApp', href: 'https://wa.me/?text=' + enc(texto), externo: true },
+      { nombre: 'X', href: 'https://twitter.com/intent/tweet?text=' + enc(titulo) + '&url=' + enc(url), externo: true },
+      { nombre: 'Bluesky', href: 'https://bsky.app/intent/compose?text=' + enc(texto), externo: true },
+      { nombre: 'Facebook', href: 'https://www.facebook.com/sharer/sharer.php?u=' + enc(url), externo: true },
+      { nombre: 'LinkedIn', href: 'https://www.linkedin.com/sharing/share-offsite/?url=' + enc(url), externo: true },
+      { nombre: 'Telegram', href: 'https://t.me/share/url?url=' + enc(url) + '&text=' + enc(titulo), externo: true },
+      { nombre: 'Correo', href: 'mailto:?subject=' + enc(titulo) + '&body=' + enc(texto), externo: false }
+    ];
+
+    var html = '';
+    if (navigator.share) {
+      html += '<button type="button" class="share-btn share-native" data-compartir>Compartir…</button>';
+    }
+    html += redes.map(function (r) {
+      var attrs = r.externo ? ' target="_blank" rel="noopener noreferrer"' : '';
+      return '<a class="share-btn" href="' + r.href + '"' + attrs + '>' + r.nombre + '</a>';
+    }).join('');
+    html += '<button type="button" class="share-btn" data-copiar>Copiar enlace</button>';
+    cont.innerHTML = html;
+    seccion.hidden = false;
+
+    var nativo = cont.querySelector('[data-compartir]');
+    if (nativo) {
+      nativo.addEventListener('click', function () {
+        navigator.share({ title: titulo, text: p.resumen || '', url: url }).catch(function () {});
+      });
+    }
+
+    var botonCopiar = cont.querySelector('[data-copiar]');
+    botonCopiar.addEventListener('click', function () {
+      copiarAlPortapapeles(url).then(function (ok) {
+        botonCopiar.textContent = ok ? 'Enlace copiado' : 'No se pudo copiar';
+        if (ok) botonCopiar.classList.add('copiado');
+        setTimeout(function () {
+          botonCopiar.textContent = 'Copiar enlace';
+          botonCopiar.classList.remove('copiado');
+        }, 2200);
+      });
+    });
+  }
+
   function renderPost(p) {
     document.title = p.titulo + ' — Qué ha hecho el gobierno';
     var desc = document.querySelector('meta[name="description"]');
@@ -49,6 +133,8 @@
     } else {
       fuentes.hidden = true;
     }
+
+    renderShare(p);
   }
 
   function mostrarError(msg) {
