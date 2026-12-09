@@ -1,0 +1,61 @@
+name: Generar publicación semanal/mensual
+
+on:
+  schedule:
+    # Semanal: lunes 07:00 UTC (08:00 en invierno / 09:00 en verano en España)
+    - cron: "0 7 * * 1"
+    # Mensual: día 1 a las 07:10 UTC
+    - cron: "10 7 1 * *"
+  workflow_dispatch:
+    inputs:
+      tipo:
+        description: "Tipo de publicación"
+        required: true
+        default: "semanal"
+        type: choice
+        options:
+          - semanal
+          - mensual
+
+permissions:
+  contents: write
+
+concurrency:
+  group: generar-publicacion
+  cancel-in-progress: false
+
+jobs:
+  generar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Generar borrador
+        env:
+          TIPO_INPUT: ${{ github.event.inputs.tipo }}
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
+        run: node scripts/generate-post.mjs
+
+      - name: Validar datos
+        run: |
+          node scripts/check-posts.mjs
+          python3 scripts/check-encoding.py
+
+      - name: Commit y push si hay cambios
+        run: |
+          if git diff --quiet -- data/posts.json; then
+            echo "No hay cambios en data/posts.json"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/posts.json
+          git commit -m "chore: borrador automático de publicación"
+          git push

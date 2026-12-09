@@ -1,0 +1,9 @@
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.tmp-*
+node_modules/
+playwright-report/
+test-results/

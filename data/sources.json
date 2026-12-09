@@ -1,0 +1,16 @@
+{
+  "oficiales": [
+    { "name": "La Moncloa", "url": "https://www.lamoncloa.gob.es/", "note": "Agenda, referencias del Consejo de Ministros, acuerdos y comunicados oficiales." },
+    { "name": "BOE - Boletín Oficial del Estado", "url": "https://www.boe.es/", "note": "Leyes, reales decretos, nombramientos y disposiciones publicadas." },
+    { "name": "Congreso de los Diputados", "url": "https://www.congreso.es/", "note": "Proyectos y proposiciones de ley, iniciativas y votaciones." },
+    { "name": "Senado", "url": "https://www.senado.es/", "note": "Tramitación legislativa en la Cámara Alta." }
+  ],
+  "medios": [
+    { "name": "RTVE", "url": "https://www.rtve.es/noticias/", "note": "Cobertura pública de actualidad política." },
+    { "name": "Agencia EFE", "url": "https://efe.com/", "note": "Agencia de noticias con teletipos contrastados." },
+    { "name": "Europa Press", "url": "https://www.europapress.es/", "note": "Agencia de noticias y seguimiento de actividad institucional." },
+    { "name": "El País", "url": "https://elpais.com/espana/", "note": "Medio de referencia para contraste informativo." },
+    { "name": "elDiario.es", "url": "https://www.eldiario.es/politica/", "note": "Medio de referencia para contraste informativo." },
+    { "name": "El Mundo", "url": "https://www.elmundo.es/espana.html", "note": "Medio de referencia para contraste informativo." }
+  ]
+}

@@ -1,0 +1,77 @@
+/* Render de una publicación individual (post.html?slug=...). */
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+
+  function fmtFecha(iso) {
+    if (!iso) return '';
+    var d = new Date(iso + 'T12:00:00');
+    if (isNaN(d)) return iso;
+    return d.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Madrid' });
+  }
+  function tipoLabel(t) { return t === 'mensual' ? 'Resumen mensual' : 'Crónica semanal'; }
+  function tipoClase(t) { return t === 'mensual' ? 'mensual' : 'semanal'; }
+
+  function renderPost(p) {
+    document.title = p.titulo + ' — Qué ha hecho el gobierno';
+    var desc = document.querySelector('meta[name="description"]');
+    if (desc) desc.setAttribute('content', p.resumen || p.titulo);
+
+    $('#post-loading').hidden = true;
+    $('#post-error').hidden = true;
+    var art = $('#post');
+    art.hidden = false;
+
+    $('#post-tipo').textContent = tipoLabel(p.tipo);
+    $('#post-tipo').className = 'tag ' + tipoClase(p.tipo);
+    $('#post-fecha').textContent = fmtFecha(p.fecha);
+    $('#post-fecha').setAttribute('datetime', p.fecha || '');
+    $('#post-titulo').textContent = p.titulo;
+    $('#post-resumen').textContent = p.resumen || '';
+
+    var tags = $('#post-tags');
+    tags.innerHTML = (p.tags || []).map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('');
+
+    // El cuerpo viene como HTML ya revisado en el JSON (contenido editorial, no de terceros).
+    $('#post-cuerpo').innerHTML = p.cuerpo || '<p>Sin contenido.</p>';
+
+    var fuentes = $('#post-fuentes');
+    var lista = p.fuentes_detalle || [];
+    if (lista.length) {
+      fuentes.hidden = false;
+      $('#post-fuentes-lista').innerHTML = lista.map(function (f) {
+        var nombre = esc(f.nombre || f.url || 'Fuente');
+        var url = esc(f.url || '#');
+        var nota = f.nota ? ' <span style="color:var(--ink-3)">— ' + esc(f.nota) + '</span>' : '';
+        return '<li><a href="' + url + '" target="_blank" rel="noopener noreferrer">' + nombre + '</a>' + nota + '</li>';
+      }).join('');
+    } else {
+      fuentes.hidden = true;
+    }
+  }
+
+  function mostrarError(msg) {
+    $('#post-loading').hidden = true;
+    var e = $('#post-error');
+    e.hidden = false;
+    $('#post-error-msg').textContent = msg;
+  }
+
+  function init() {
+    var params = new URLSearchParams(location.search);
+    var slug = params.get('slug');
+    if (!slug) { mostrarError('No se ha indicado ninguna publicación.'); return; }
+    fetch('data/posts.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (data) {
+        var posts = Array.isArray(data) ? data : (data.posts || []);
+        var p = posts.find(function (x) { return x.slug === slug; });
+        if (!p || p.borrador) { mostrarError('No existe ninguna publicación con ese identificador.'); return; }
+        renderPost(p);
+      })
+      .catch(function () { mostrarError('No se ha podido cargar la publicación.'); });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
