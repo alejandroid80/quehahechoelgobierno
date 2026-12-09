@@ -3,6 +3,12 @@ name: Deploy a GitHub Pages
 on:
   push:
     branches: [main, master]
+  # Los push hechos con GITHUB_TOKEN no disparan otros workflows. Este
+  # workflow_run asegura que el borrador que crea el generador también
+  # actualiza Pages.
+  workflow_run:
+    workflows: ["Generar publicación semanal/mensual"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -28,6 +34,7 @@ jobs:
           path: .
   deploy:
     needs: build
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
