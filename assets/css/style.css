@@ -227,7 +227,7 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 50px; color: var(--i
 @media (max-width: 620px) {
   .wrap { padding: 0 16px; }
   .hero { padding: 42px 0 28px; }
-  .post-card { padding: 20px; }
+  .post-card { padding: 26px 0 28px; }
   .side { grid-template-columns: 1fr; }
   .fcols { grid-template-columns: 1fr; }
 }
