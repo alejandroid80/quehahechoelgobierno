@@ -2,6 +2,8 @@
 
 Blog estático de seguimiento de la acción del gobierno de España (PP y VOX).
 
+**Web publicada:** https://alejandroid80.github.io/quehahechoelgobierno/
+
 - **Crónica semanal**: lo ocurrido durante la semana (cuando hay hechos relevantes).
 - **Resumen mensual**: balance de leyes, proyectos de ley, reformas y recortes del mes.
 
@@ -81,4 +83,4 @@ El generador consulta el sumario oficial del BOE y añade enlaces reales a las d
 
 ## Publicación
 
-Web estática, preparada para GitHub Pages. El despliegue lo hace el workflow `deploy-pages.yml`. La primera vez hay que activar Pages en **Settings → Pages → Source: GitHub Actions**.
+Web estática, preparada para GitHub Pages. El despliegue lo hace el workflow `deploy-pages.yml` en cada push a `main`. Pages está configurado con **Source: GitHub Actions**.
