@@ -1,48 +1,61 @@
 [
   {
-    "slug": "2026-12-09-arranca-el-seguimiento",
+    "slug": "2026-12-09-cortes-23-diciembre-investidura-enero",
     "tipo": "semanal",
     "fecha": "2026-12-09",
-    "titulo": "Arranca el seguimiento del Gobierno de PP y VOX",
-    "resumen": "Abrimos este registro público para seguir las leyes, proyectos, reformas y recortes del nuevo Gobierno. La primera crónica fija el método y las fuentes; los nombramientos se darán por hechos solo cuando aparezcan en el BOE.",
+    "titulo": "El 23-D se constituyen las Cortes: el Gobierno de PP y VOX no llegará antes de enero",
+    "resumen": "El real decreto de convocatoria fija la sesión constitutiva del Congreso y el Senado el 23 de diciembre a las 10:00. Ese día no se forma el Gobierno: la investidura de Feijóo no se espera antes del 6 de enero y los ministerios se repartirán después.",
     "tags": [
-      "Gobierno",
-      "Metodología",
+      "Cortes Generales",
+      "Investidura",
+      "PP",
+      "VOX",
       "BOE",
-      "La Moncloa"
+      "Congreso"
     ],
-    "fuentes": 4,
-    "cuerpo": "<p>Este blog abre el seguimiento de la acción del Gobierno de España formado por el Partido Popular (PP) y VOX. El objetivo es sencillo: dejar un registro público de lo que se aprueba, se anuncia y se recorta, con enlace a la fuente original para que cualquiera pueda comprobarlo.</p>\n\n<h2>Qué se va a publicar</h2>\n<ul>\n  <li><strong>Crónicas semanales</strong> con los hechos relevantes de la semana.</li>\n  <li><strong>Resúmenes mensuales</strong> con el balance de leyes, proyectos de ley, reformas y recortes.</li>\n</ul>\n<p>No se publicará una entrada si no hay hechos contrastados. Cuando una medida sea solo un anuncio y no una norma aprobada, se indicará de forma expresa.</p>\n\n<h2>Nombramientos y formación del Gobierno</h2>\n<p>La composición del Ejecutivo y los nombramientos de ministros se publican oficialmente en el <a href=\"https://www.boe.es/\" target=\"_blank\" rel=\"noopener noreferrer\">BOE</a> y se comunican a través de <a href=\"https://www.lamoncloa.gob.es/\" target=\"_blank\" rel=\"noopener noreferrer\">La Moncloa</a>. Este sitio no dará por confirmada ninguna fecha ni ningún nombre hasta que la disposición oficial esté publicada. Cuando ocurra, se abrirá la crónica correspondiente con los enlaces directos.</p>\n\n<div class=\"hecho\">\n  <b>Criterio de publicación</b>\n  Primero la fuente oficial; después, el contraste con medios. Si no hay confirmación, no se publica como hecho.\n  <span class=\"fuente\">Fuentes de referencia: BOE, La Moncloa, Congreso y Senado.</span>\n</div>\n\n<h2>Cómo seguir el proyecto</h2>\n<p>Las entradas se ordenan por fecha y se pueden filtrar entre crónicas semanales y resúmenes mensuales. Cada publicación incluye al final el listado de fuentes consultadas.</p>",
+    "fuentes": 6,
+    "cuerpo": "<p>La fecha del 23 de diciembre está fijada en el calendario oficial, pero no es la de la formación del Gobierno. Ese día se constituyen las nuevas Cortes Generales y comienza la XVI Legislatura. La investidura del presidente y el nombramiento de los ministros llegan después, previsiblemente en enero.</p>\n\n<h2>Qué ocurre el 23 de diciembre</h2>\n<p>El <a href=\"https://www.boe.es/boe/dias/2026/10/06/pdfs/BOE-A-2026-20742.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">Real Decreto 806/2026, de 5 de octubre</a>, fijó la sesión constitutiva del Congreso y del Senado para el <strong>23 de diciembre a las 10:00</strong>. Ese día los diputados y senadores electos toman posesión, juran o prometen la Constitución y eligen las Mesas de ambas cámaras. En el Congreso se vota la Presidencia, cuatro vicepresidencias y cuatro secretarías.</p>\n<p>Después, los grupos parlamentarios tienen cinco días para constituirse. La Presidencia del Congreso traslada al Rey la relación de formaciones con representación, paso previo a la ronda de consultas.</p>\n\n<h2>Los números de la mayoría</h2>\n<p>Según el escrutinio del Ministerio del Interior, el PP obtuvo 132 diputados, VOX 52 y UPN-PP 2. En total, <strong>186 escaños</strong> frente a los 176 que marcan la mayoría absoluta.</p>\n\n<h2>La investidura, en enero</h2>\n<p>Feijóo ha declarado que ve \"muy difícil\" que la investidura se celebre antes del 6 de enero, por el calendario parlamentario y las fiestas. Las informaciones sobre el calendario sitúan la ronda de consultas del Rey en la semana del 28 de diciembre y el debate de investidura en enero.</p>\n<p>El candidato necesita mayoría absoluta en primera votación (176 votos). Con los apoyos contabilizados, la investidura podría resolverse en una sola votación.</p>\n\n<h2>Cuándo llegan los ministerios</h2>\n<p>El reparto de carteras no se produce el 23-D ni durante la investidura. Una vez que el Congreso otorga su confianza, el Rey nombra al presidente del Gobierno y el nombramiento se publica en el BOE. Después se aprueban los reales decretos de estructura y de nombramiento de los ministros. Hasta entonces, el Gobierno actual sigue en funciones.</p>\n\n<div class=\"hecho\">\n  <b>Confirmado frente a previsión</b>\n  Confirmado: las Cortes se constituyen el 23 de diciembre a las 10:00 (BOE) y el bloque PP-VOX-UPN suma 186 escaños (Ministerio del Interior). Previsión: acuerdo programático antes del 23-D, consultas del Rey en la semana del 28-D e investidura en enero. No hay ninguna fecha oficial para la formación del Gobierno.\n  <span class=\"fuente\">Fuentes: BOE, Congreso, Senado, Ministerio del Interior, EFE y RTVE.</span>\n</div>\n\n<h2>Qué se publicará aquí</h2>\n<p>Cuando el BOE publique los nombramientos, esta crónica se actualizará con los enlaces directos a cada real decreto y con la estructura del nuevo Ejecutivo. Hasta entonces no se dará por hecho ningún nombre ni ningún reparto de ministerios.</p>",
     "fuentes_detalle": [
       {
-        "nombre": "La Moncloa - Presidencia del Gobierno",
-        "url": "https://www.lamoncloa.gob.es/",
-        "nota": "Comunicación oficial, agenda y referencias del Consejo de Ministros."
+        "nombre": "BOE - Real Decreto 806/2026, de 5 de octubre",
+        "url": "https://www.boe.es/boe/dias/2026/10/06/pdfs/BOE-A-2026-20742.pdf",
+        "nota": "Disolución de las Cortes y convocatoria de elecciones; sesión constitutiva el 23 de diciembre a las 10:00."
       },
       {
-        "nombre": "BOE - Boletín Oficial del Estado",
-        "url": "https://www.boe.es/",
-        "nota": "Publicación oficial de nombramientos, leyes y decretos."
+        "nombre": "Congreso de los Diputados - Disolución y convocatoria",
+        "url": "https://www.congreso.es/es/cem/disolucion",
+        "nota": "Confirmación oficial de la sesión constitutiva de ambas Cámaras."
       },
       {
-        "nombre": "Congreso de los Diputados",
-        "url": "https://www.congreso.es/",
-        "nota": "Actividad parlamentaria y tramitación legislativa."
+        "nombre": "Senado de España - Nota del 6 de octubre de 2026",
+        "url": "https://www.senado.es/web/actividadparlamentaria/actualidad/noticias/NoticiasDetalle/index.html?id=2026_10_06_LEGISLATURA",
+        "nota": "Constitución de las Cámaras el 23 de diciembre a las 10:00."
       },
       {
-        "nombre": "Senado de España",
-        "url": "https://www.senado.es/",
-        "nota": "Tramitación legislativa en la Cámara Alta."
+        "nombre": "RTVE - Resultados elecciones generales 2026 (Congreso)",
+        "url": "https://resultados-elecciones.rtve.es/generales/2026/congreso",
+        "nota": "Escrutinio del Ministerio del Interior: PP 132, VOX 52, UPN-PP 2."
+      },
+      {
+        "nombre": "Europa Press - Feijóo ve muy difícil la investidura antes de Reyes",
+        "url": "https://www.europapress.es/nacional/noticia-feijoo-ve-muy-dificil-haya-investidura-antes-reyes-dadas-fiestas-navidenas-20261206162743.html",
+        "nota": "Declaraciones del 6 de diciembre de 2026 sobre el calendario."
+      },
+      {
+        "nombre": "RTVE - Feijóo apuesta por una coalición con Vox",
+        "url": "https://www.rtve.es/noticias/20261206/feijoo-coalicion-vox-descarta-investidura-antes-reyes/17346831.shtml",
+        "nota": "Acuerdo programático antes del 23-D e investidura después de Reyes."
       }
     ]
   },
   {
-    "slug": "2026-12-23-formacion-del-gobierno-pp-vox",
+    "slug": "2027-01-investidura-y-formacion-del-gobierno",
     "tipo": "semanal",
-    "fecha": "2026-12-23",
-    "titulo": "Formación del Gobierno de PP y VOX (pendiente de confirmación oficial)",
-    "resumen": "Borrador para la crónica de la constitución del Gobierno y el reparto de ministerios. No se publicará hasta que los nombramientos aparezcan en el BOE.",
+    "fecha": "2027-01-07",
+    "titulo": "Investidura de Feijóo y formación del Gobierno (pendiente)",
+    "resumen": "Borrador para la crónica de la investidura y el reparto de ministerios. No se publicará hasta que el Congreso vote y el BOE publique los nombramientos.",
     "tags": [
+      "Investidura",
       "Gobierno",
       "Nombramientos",
       "BOE",
@@ -50,18 +63,23 @@
       "VOX"
     ],
     "borrador": true,
-    "fuentes": 2,
-    "cuerpo": "<p><strong>Borrador automático.</strong> Esta entrada está preparada para el 23 de diciembre, fecha de referencia para la constitución del Gobierno y el reparto de ministerios, pero no se publicará hasta que los nombramientos consten en el BOE.</p>\n\n<h2>Qué falta por confirmar</h2>\n<ul>\n  <li>Fecha oficial de la constitución del Gobierno.</li>\n  <li>Nombramientos de la Presidencia, vicepresidencias y ministerios.</li>\n  <li>Estructura y competencias de cada departamento.</li>\n</ul>\n\n<h2>Qué se publicará cuando esté confirmado</h2>\n<p>La crónica recogerá los reales decretos de nombramiento, la estructura del Ejecutivo y los primeros acuerdos del Consejo de Ministros, con enlace directo a cada disposición del BOE y a la comunicación de La Moncloa.</p>\n\n<div class=\"hecho\">\n  <b>No publicar todavía</b>\n  Cambiar <code>borrador</code> a <code>false</code> solo cuando los nombramientos estén publicados oficialmente y el texto esté contrastado.\n  <span class=\"fuente\">Fuentes previstas: BOE y La Moncloa.</span>\n</div>",
+    "fuentes": 3,
+    "cuerpo": "<p><strong>Borrador.</strong> La fecha de esta entrada es orientativa: el debate de investidura aún no tiene fecha oficial. No se publicará hasta que el Congreso celebre la votación y el BOE publique los nombramientos.</p>\n\n<h2>Qué falta por confirmar</h2>\n<ul>\n  <li>Fecha del debate de investidura, que fija la Presidencia del Congreso.</li>\n  <li>Resultado de la votación y apoyos parlamentarios.</li>\n  <li>Real decreto de nombramiento del presidente del Gobierno.</li>\n  <li>Reales decretos de estructura y de nombramiento de los ministros.</li>\n</ul>\n\n<h2>Qué se publicará cuando esté confirmado</h2>\n<p>La crónica recogerá la votación, los reales decretos publicados en el BOE, la estructura del Ejecutivo, el reparto de carteras y el primer Consejo de Ministros, con enlace directo a cada disposición y a la comunicación de La Moncloa.</p>\n\n<div class=\"hecho\">\n  <b>No publicar todavía</b>\n  Cambiar <code>borrador</code> a <code>false</code> solo cuando la investidura se haya votado y los nombramientos estén publicados oficialmente. Hasta entonces, ningún nombre ni reparto de ministerios se da por hecho.\n  <span class=\"fuente\">Fuentes previstas: BOE, Congreso y La Moncloa.</span>\n</div>",
     "fuentes_detalle": [
-      {
-        "nombre": "La Moncloa - Presidencia del Gobierno",
-        "url": "https://www.lamoncloa.gob.es/",
-        "nota": "Comunicación oficial de la constitución del Gobierno."
-      },
       {
         "nombre": "BOE - Boletín Oficial del Estado",
         "url": "https://www.boe.es/",
-        "nota": "Reales decretos de nombramiento y estructura ministerial."
+        "nota": "Nombramiento del presidente y de los ministros."
+      },
+      {
+        "nombre": "Congreso de los Diputados - Sesión de investidura",
+        "url": "https://www.congreso.es/",
+        "nota": "Convocatoria, debate y votación de investidura."
+      },
+      {
+        "nombre": "La Moncloa - Presidencia del Gobierno",
+        "url": "https://www.lamoncloa.gob.es/",
+        "nota": "Comunicación oficial y composición del Ejecutivo."
       }
     ]
   }
