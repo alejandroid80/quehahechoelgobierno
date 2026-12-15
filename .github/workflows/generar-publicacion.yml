@@ -19,7 +19,6 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
 
 concurrency:
   group: generar-publicacion
@@ -37,7 +36,7 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Generar borrador
+      - name: Generar publicación
         env:
           TIPO_INPUT: ${{ github.event.inputs.tipo }}
           EVENT_NAME: ${{ github.event_name }}
@@ -52,27 +51,14 @@ jobs:
           node scripts/check-posts.mjs
           python3 scripts/check-encoding.py
 
-      - name: Crear pull request de revisión
-        uses: peter-evans/create-pull-request@v7
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          branch: automation/borrador-${{ github.run_id }}
-          delete-branch: true
-          commit-message: "chore: borrador automático de publicación"
-          title: "Borrador automático: revisar publicación"
-          body: |
-            ## Revisión editorial necesaria
-
-            Este borrador se ha generado automáticamente a partir del sumario del BOE.
-
-            Antes de aprobar esta pull request:
-
-            - Revisar los hechos y completar el texto.
-            - Contrastar cada dato con fuentes oficiales y medios de contraste.
-            - Eliminar la entrada si no hay una noticia relevante.
-            - Cambiar `borrador` a `false` solo cuando esté lista para publicar.
-
-            La web publicada no cambia hasta aprobar y fusionar esta pull request.
-          add-paths: |
-            data/posts.json
-            post
+      - name: Commit y publicar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/posts.json post
+          if git diff --staged --quiet; then
+            echo "No hay cambios que publicar."
+            exit 0
+          fi
+          git commit -m "chore: publicación automática"
+          git push

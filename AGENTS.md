@@ -3,8 +3,8 @@
 Blog estático que registra la acción del gobierno de España (PP y VOX).
 
 - Una **crónica semanal** y un **resumen mensual** con leyes, proyectos de ley, reformas y recortes.
-- Solo se publica cuando hay hechos contrastados. Si no hay noticia relevante, no se crea una entrada.
 - Cada dato relevante enlaza a su fuente (BOE, La Moncloa, Congreso, Senado; medios para contraste).
+- Las publicaciones se generan automáticamente desde el sumario del BOE y se publican sin intervención manual.
 
 ## Antes de dar por terminado un cambio
 
@@ -20,8 +20,8 @@ Verificar en local (servidor en 127.0.0.1:8766) antes de cerrar.
 ## Automatización
 
 - `.github/workflows/deploy-pages.yml` despliega en Pages con cada push a `main`.
-- `.github/workflows/generar-publicacion.yml` crea borradores semanales (lunes) y mensuales (día 1) a partir del sumario del BOE.
-- Los borradores llevan `borrador: true` y no se muestran en la web. Solo se publican tras revisarlos y contrastarlos, cambiando `borrador` a `false`.
+- `.github/workflows/generar-publicacion.yml` genera y publica automáticamente la crónica semanal (lunes) y el resumen mensual (día 1) a partir del sumario del BOE, hace commit en `main` y eso dispara el despliegue. No requiere intervención manual.
+- `borrador: true` oculta una entrada en la web (útil solo para reservas manuales futuras). Las entradas automáticas se generan con `borrador: false`.
 
 **Si se cambia `index.html` o `post.html`, bumpear `?v=N`** en los assets.
 

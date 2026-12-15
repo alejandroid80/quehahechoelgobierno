@@ -1,11 +1,10 @@
 #!/usr/bin/env node
 /**
- * Genera un borrador semanal o mensual en data/posts.json.
+ * Genera una publicación semanal o mensual en data/posts.json.
  *   node scripts/generate-post.mjs
  *
- * Consulta el sumario oficial del BOE y crea una plantilla con enlaces reales.
- * La web no muestra los borradores (blog.js y post.js filtran `borrador: true`).
- * Para publicar: revisar, completar el texto y cambiar `borrador` a false.
+ * Consulta el sumario oficial del BOE y crea la entrada con enlaces reales.
+ * La publicación se despliega automáticamente al llegar a main.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
@@ -18,6 +17,8 @@ const EVENT_SCHEDULE = process.env.EVENT_SCHEDULE || '';
 const TIPO_INPUT = process.env.TIPO_INPUT || '';
 const BOE_RSS = 'https://www.boe.es/rss/boe.php';
 const TIMEOUT = 20000;
+// Mientras no se constituya el nuevo Gobierno, las publicaciones corresponden al Ejecutivo en funciones.
+const GOBIERNO_EN_FUNCIONES = true;
 
 function hoyMadrid() {
   return new Date().toLocaleDateString('en-CA', { timeZone: 'Europe/Madrid' });
@@ -76,20 +77,26 @@ async function leerBoe() {
 }
 
 function textoBusqueda(tipo, fecha) {
+  const contexto = GOBIERNO_EN_FUNCIONES
+    ? 'del Gobierno en funciones (antes de la constitución del nuevo Gobierno PP y VOX)'
+    : 'del Gobierno (PP y VOX)';
   if (tipo === 'mensual') {
     const d = new Date(fecha + 'T12:00:00');
     const mes = d.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
-    return `Resumen mensual de ${mes}: leyes, proyectos de ley, reformas y recortes del Gobierno (PP y VOX)`;
+    return `Resumen mensual de ${mes}: leyes, proyectos de ley, reformas y recortes ${contexto}`;
   }
-  return 'Crónica semanal de la acción del Gobierno (PP y VOX): leyes, acuerdos y medidas de esta semana';
+  return `Crónica semanal de la acción ${contexto}: leyes, acuerdos y medidas de esta semana`;
 }
 
 function construirCuerpo(tipo, fecha, items) {
+  const notaFunciones = GOBIERNO_EN_FUNCIONES
+    ? ' El nuevo Gobierno (PP y VOX) aún no se ha constituido; hasta entonces, las disposiciones corresponden al Ejecutivo en funciones.'
+    : '';
   const intro = tipo === 'mensual'
-    ? `<p><strong>Borrador automático del resumen mensual.</strong> Fecha de referencia: ${esc(fechaLarga(fecha))}.</p>`
-    : `<p><strong>Borrador automático de la crónica semanal.</strong> Fecha de referencia: ${esc(fechaLarga(fecha))}.</p>`;
+    ? `<p>Resumen mensual de la acción del <strong>${GOBIERNO_EN_FUNCIONES ? 'Gobierno en funciones' : 'Gobierno'}</strong> a partir de las disposiciones publicadas en el BOE. Fecha de referencia: ${esc(fechaLarga(fecha))}.${notaFunciones}</p>`
+    : `<p>Crónica semanal de la acción del <strong>${GOBIERNO_EN_FUNCIONES ? 'Gobierno en funciones' : 'Gobierno'}</strong> a partir de las disposiciones publicadas en el BOE. Fecha de referencia: ${esc(fechaLarga(fecha))}.${notaFunciones}</p>`;
 
-  let html = intro + '\n\n<p>Selección automática del sumario del BOE de las disposiciones generales y otras disposiciones. Revisar cada entrada, descartar lo que no sea relevante y completar con el contexto y las fuentes de contraste antes de publicar.</p>\n';
+  let html = intro + '\n\n<p>Selección automática del sumario oficial del BOE (disposiciones generales y otras disposiciones). Cada enlace lleva a la fuente primaria. Se amplía cuando haya más hechos contrastados.</p>\n';
 
   if (items.length) {
     html += '\n<h2>Disposiciones publicadas en el BOE</h2>\n<ul>\n';
@@ -103,13 +110,13 @@ function construirCuerpo(tipo, fecha, items) {
     html += '\n<p>No se han podido leer disposiciones del BOE en este momento. Revisar el enlace oficial antes de publicar.</p>\n';
   }
 
-  html += '\n<div class="hecho">\n  <b>No publicar todavía</b>\n  Cambiar <code>borrador</code> a <code>false</code> solo después de revisar y contrastar los hechos. Si la semana no tiene noticias relevantes, eliminar este borrador.\n  <span class="fuente">Fuente primaria: BOE.</span>\n</div>';
+  html += '\n<div class="hecho">\n  <b>Seguimiento en curso</b>\n  Esta entrada recoge las disposiciones publicadas en el BOE en el periodo indicado. Se actualiza si se confirman hechos relevantes con fuente oficial.\n  <span class="fuente">Fuente primaria: <a href="https://www.boe.es/diario_boe/" target="_blank" rel="noopener noreferrer">BOE - Sumario</a>.</span>\n</div>';
   return html;
 }
 
 const tipo = tipoAutomatico();
 const hoy = hoyMadrid();
-const slug = `${hoy}-${tipo}-pendiente`;
+const slug = `${hoy}-${tipo}`;
 let posts = [];
 try {
   const parsed = JSON.parse(readFileSync(DATA, 'utf8'));
@@ -120,7 +127,7 @@ try {
 }
 
 if (posts.some((p) => p.slug === slug)) {
-  console.log(`Ya existe el borrador ${slug}. No se escribe nada.`);
+  console.log(`Ya existe la publicación ${slug}. No se escribe nada.`);
   process.exit(0);
 }
 
@@ -143,15 +150,15 @@ posts.push({
   tipo,
   fecha: hoy,
   titulo: tipo === 'mensual'
-    ? `Resumen mensual pendiente — ${fechaHoyLarga}`
-    : `Crónica semanal pendiente — ${fechaHoyLarga}`,
-  resumen: `${textoBusqueda(tipo, hoy)}. Borrador automático generado con el sumario del BOE: revisar y contrastar antes de publicar.`,
-  tags: ['Pendiente', 'BOE', tipo === 'mensual' ? 'Resumen mensual' : 'Crónica semanal'],
-  borrador: true,
+    ? `Resumen mensual${GOBIERNO_EN_FUNCIONES ? ' (Gobierno en funciones)' : ''} — ${fechaHoyLarga}`
+    : `Crónica semanal${GOBIERNO_EN_FUNCIONES ? ' (Gobierno en funciones)' : ''} — ${fechaHoyLarga}`,
+  resumen: `${textoBusqueda(tipo, hoy)}. Selección automática a partir del sumario oficial del BOE.`,
+  tags: ['BOE', tipo === 'mensual' ? 'Resumen mensual' : 'Crónica semanal', GOBIERNO_EN_FUNCIONES ? 'Gobierno en funciones' : 'Gobierno'],
+  borrador: false,
   fuentes: fuentes.length,
   cuerpo: construirCuerpo(tipo, hoy, items),
   fuentes_detalle: fuentes
 });
 
 writeFileSync(DATA, JSON.stringify(posts, null, 2) + '\n', 'utf8');
-console.log(`Creado borrador ${slug} (oculto en la web).`);
+console.log(`Creada publicación ${slug}.`);
