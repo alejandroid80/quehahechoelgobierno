@@ -1,0 +1,49 @@
+name: Publicar entradas programadas
+
+on:
+  schedule:
+    # Diario 07:05 UTC (después de la generación semanal/mensual)
+    - cron: "5 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publicar-programadas
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Publicar entradas programadas
+        run: node scripts/publish-scheduled.mjs
+
+      - name: Generar páginas estáticas
+        run: node scripts/generate-static-posts.mjs
+
+      - name: Validar datos
+        run: |
+          node scripts/check-posts.mjs
+          python3 scripts/check-encoding.py
+
+      - name: Commit y publicar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/posts.json post
+          if git diff --staged --quiet; then
+            echo "No hay cambios que publicar."
+            exit 0
+          fi
+          git commit -m "chore: publicación automática programada"
+          git push

@@ -21,7 +21,8 @@ Verificar en local (servidor en 127.0.0.1:8766) antes de cerrar.
 
 - `.github/workflows/deploy-pages.yml` despliega en Pages con cada push a `main`.
 - `.github/workflows/generar-publicacion.yml` genera y publica automáticamente la crónica semanal (lunes) y el resumen mensual (día 1) a partir del sumario del BOE, hace commit en `main` y eso dispara el despliegue. No requiere intervención manual.
-- `borrador: true` oculta una entrada en la web (útil solo para reservas manuales futuras). Las entradas automáticas se generan con `borrador: false`.
+- `.github/workflows/publicar-programadas.yml` (diario) publica entradas reservadas: si una entrada tiene `borrador: true` y `publicar_en` <= hoy, la publica automáticamente **solo si ya no tiene marcadores de placeholder** ("pendiente"/"No publicar todavía"). Para programar una: poner `publicar_en` (YYYY-MM-DD) y completar el contenido antes de la fecha.
+- `borrador: true` oculta una entrada en la web. Las entradas automáticas se generan con `borrador: false`.
 
 **Si se cambia `index.html` o `post.html`, bumpear `?v=N`** en los assets.
 

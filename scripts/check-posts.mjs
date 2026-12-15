@@ -59,6 +59,10 @@ for (let i = 0; i < posts.length; i++) {
   else p.tags.forEach((t, j) => { if (typeof t !== 'string' || !t.trim()) fail(`${donde}: tag[${j}] inválido`); });
 
   if (typeof p.borrador !== 'undefined' && typeof p.borrador !== 'boolean') fail(`${donde}: "borrador" debe ser booleano`);
+  if (typeof p.publicar_en !== 'undefined') {
+    if (typeof p.publicar_en !== 'string' || !fechaRe.test(p.publicar_en)) fail(`${donde}: "publicar_en" debe ser YYYY-MM-DD`);
+    else if (isNaN(new Date(p.publicar_en + 'T12:00:00').getTime())) fail(`${donde}: "publicar_en" no es una fecha válida`);
+  }
 
   if (!Array.isArray(p.fuentes_detalle)) fail(`${donde}: "fuentes_detalle" debe ser un array`);
   else {
